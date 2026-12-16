@@ -1,18 +1,33 @@
-const readLine = require("readline-sync"); 
+const readLine = require("readline-sync");
 
-const num = readLine.question("Introduce un número: "); 
+// Usamos questionInt para asegurar que el usuario introduzca un número entero
+const num = readLine.questionInt("Introduce un número entero positivo: ");
+
 function factorial(n) {
-    if (n == 0) {
-        return 1;
-    } else if (n > 0) {
-        let calculo = 1;
-
-        for (let i = 1; i <= n; i++) {
-            calculo = calculo * i;
-        }
-
-        return calculo;
+    // 1. Validación: los factoriales no existen para números negativos
+    if (n < 0) {
+        return null;
     }
+
+    // 2. Caso base: el factorial de 0 y 1 es 1
+    if (n === 0 || n === 1) {
+        return 1;
+    }
+
+    // 3. Cálculo acumulativo con operador *=
+    let calculo = 1;
+    for (let i = 2; i <= n; i++) {
+        calculo *= i;
+    }
+
+    return calculo;
 }
 
-console.log("El número factorial de " + num + " es " + factorial(num));
+const resultado = factorial(num);
+
+// 4. Salida limpia con template strings y control de errores
+if (resultado === null) {
+    console.log("Error: No se puede calcular el factorial de un número negativo.");
+} else {
+    console.log(`El factorial de ${num} (${num}!) es: ${resultado}`);
+}
